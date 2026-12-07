@@ -244,6 +244,12 @@ Several new recipes are available as well:
 For the full listing of functions, see the `API documentation <https://more-itertools.readthedocs.io/en/stable/api.html>`_.
 
 
+Run it now, within your browser:
+
+.. image:: https://env.now/badges/run-now.svg
+   :target: https://env.now/bash+python/gh/more-itertools/more-itertools?entrypoint=bootup.run
+   :alt: Run now on env.now
+
 Links elsewhere
 ===============
 

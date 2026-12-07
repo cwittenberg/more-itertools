@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+export PYTHONPATH="$PWD"
+exec python3 - <<'PY'
+from more_itertools import chunked, map_reduce
+
+sales = [
+    ("Books", 12),
+    ("Games", 25),
+    ("Books", 18),
+    ("Music", 9),
+    ("Games", 15),
+]
+totals = map_reduce(
+    sales,
+    keyfunc=lambda row: row[0],
+    valuefunc=lambda row: row[1],
+    reducefunc=sum,
+)
+print("Sales totals:", dict(totals))
+print("Delivery batches:", list(chunked(["Ada", "Bo", "Chen", "Dee", "Eli"], 2)))
+PY
